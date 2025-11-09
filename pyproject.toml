@@ -1,0 +1,36 @@
+[project]
+name = "sori-ai-server"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi>=0.121.1",
+  "uvicorn[standard]>=0.38.0",
+  "faster-whisper>=1.2.1",
+  "whisperlivekit>=0.2.13.post1",
+  "python-multipart>=0.0.9",
+  "orjson>=3.10.0",
+]
+
+[project.optional-dependencies]
+cpu = [
+  "torch==2.8.0",
+  "torchaudio==2.8.0",
+]
+gpu = [
+  "torch==2.8.0",
+  "torchaudio==2.8.0",
+]
+
+[tool.uv.sources]
+torch = [
+  { index = "pytorch-cu126", extra = "gpu" },
+]
+torchaudio = [
+  { index = "pytorch-cu126", extra = "gpu" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url  = "https://download.pytorch.org/whl/cu126"
